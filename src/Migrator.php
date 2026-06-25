@@ -72,6 +72,7 @@ class Migrator
         bool $replace = false,
         string $subDir = '',
     ): string {
+        Helpers::assertMigrationName($name);
         $templatePath = $this->templates->selectTemplate($template);
         $content = $this->fileStorage->getContent($templatePath);
 
@@ -83,7 +84,11 @@ class Migrator
 
         $dir = rtrim($this->config['dir'], '/');
         if ($subDir !== '') {
-            $dir .= '/' . trim($subDir, '/');
+            $safe = trim($subDir, '/');
+            if (str_contains($safe, '..') || str_contains($safe, '/..')) {
+                throw new MigrationException("Недопустимый subDir: '{$subDir}'");
+            }
+            $dir .= '/' . $safe;
         }
 
         $this->fileStorage->createDirIfItDoesNotExist($dir);
@@ -247,6 +252,7 @@ class Migrator
 
     private function getMigrationFilePath(string $migration): string
     {
+        Helpers::assertMigrationName(basename($migration, '.php'));
         $files = Helpers::rGlob($this->config['dir'], "{$migration}.php");
 
         if (count($files) === 0) {

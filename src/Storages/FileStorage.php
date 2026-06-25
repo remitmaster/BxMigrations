@@ -30,7 +30,7 @@ class FileStorage implements FileStorageInterface
 
     public function getContent(string $path): string
     {
-        $content = file_get_contents($path);
+        $content = @file_get_contents($path);
         if ($content === false) {
             throw new \RuntimeException("Не удалось прочитать файл: {$path}");
         }
@@ -39,7 +39,9 @@ class FileStorage implements FileStorageInterface
 
     public function putContent(string $path, string $content): void
     {
-        file_put_contents($path, $content);
+        if (@file_put_contents($path, $content) === false) {
+            throw new \RuntimeException("Не удалось записать файл: {$path}");
+        }
     }
 
     public function exists(string $path): bool

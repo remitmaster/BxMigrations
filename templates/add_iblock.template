@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+use YunaWeb\BxMigrations\Constructors\IBlock;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+        IBlock::constructDefault('Название инфоблока', 'тип')
+            ->setCode('IBLOCK_CODE')
+            ->setActive('Y')
+            ->add();
+    }
+
+    public function down(): void
+    {
+        $this->deleteIblockByCode('IBLOCK_CODE');
+    }
+}

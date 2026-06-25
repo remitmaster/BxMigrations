@@ -1,0 +1,30 @@
+# Зависимости
+/vendor/
+composer.lock
+
+# Кеш инструментов
+.php-cs-fixer.cache
+.phpunit.result.cache
+/.phpunit.cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Логи
+*.log
+
+# Переменные окружения
+.env
+.env.local
+
+# Сессионные файлы Claude
+SESSION.md
+.claude-docs/

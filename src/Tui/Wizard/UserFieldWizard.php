@@ -110,7 +110,7 @@ final class UserFieldWizard implements WizardInterface
                         ->setEntityId('{$entity}')
                         ->setFieldName('{$fieldName}')
                         {$typeCall}
-                        ->setLangRu('{$labelRu}', formLabel: '{$labelRu}')
+                        ->setLangDefault('ru', '{$labelRu}')
                         ->setMultiple('N')
                         ->setMandatory('N')
                         ->add();

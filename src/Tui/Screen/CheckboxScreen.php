@@ -147,23 +147,32 @@ final class CheckboxScreen implements ScreenInterface
         $sortIndex = count($this->options);
         if ($this->hasSortField && $this->activeIndex === $sortIndex) {
             $this->editingSort = true;
+            $this->sortValue = '';
             return;
         }
 
         $this->complete = true;
     }
 
+    private function finishSortEditing(): void
+    {
+        $this->editingSort = false;
+        $this->complete = true;
+    }
+
     private function handleSortKey(object $event): void
     {
         if ($event instanceof CharKeyEvent && ctype_digit($event->char)) {
-            $this->sortValue .= $event->char;
+            if (strlen($this->sortValue) < 7) {
+                $this->sortValue .= $event->char;
+            }
             return;
         }
 
         if ($event instanceof CodedKeyEvent) {
             match ($event->code) {
                 KeyCode::Backspace => $this->sortValue = mb_substr($this->sortValue, 0, -1),
-                KeyCode::Enter => $this->editingSort = false,
+                KeyCode::Enter => $this->finishSortEditing(),
                 KeyCode::Esc => $this->editingSort = false,
                 default => null,
             };

@@ -60,7 +60,8 @@ final class IBlockType
         if (!$result) {
             throw new MigrationException('Не удалось создать тип инфоблока: ' . $type->LAST_ERROR);
         }
-        return 1;
+        // CIBlockType uses string IDs ('catalog', 'news') — no integer ID exists
+        return 0;
     }
 
     public function update(string $id): void

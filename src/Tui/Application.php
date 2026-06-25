@@ -92,9 +92,9 @@ final class Application
         }
 
         $data = $wizard->buildMigrationData($answers);
-        $name = $wizard->getMigrationName($answers);
+        $name = preg_replace('/[^a-z0-9_]/i', '_', $wizard->getMigrationName($answers));
 
-        $timestamp = date('Y_m_d_His') . '_' . substr(microtime(), 2, 6);
+        $timestamp = date('Y_m_d_His') . '_' . substr((string) (int) (microtime(true) * 1000000), -6);
         $fileName = "{$timestamp}_{$name}.php";
         $className = Helpers::studly("{$name}_{$timestamp}");
 

@@ -14,6 +14,9 @@ class BitrixDatabaseStorage implements DatabaseStorageInterface
 
     public function __construct(private string $table)
     {
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $table)) {
+            throw new \InvalidArgumentException("Invalid migration table name: {$table}");
+        }
         $this->connection = Application::getConnection();
     }
 

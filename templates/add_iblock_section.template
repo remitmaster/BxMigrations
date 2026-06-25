@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+use YunaWeb\BxMigrations\Constructors\IBlockSection;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+        $iblockId = $this->getIblockIdByCode('IBLOCK_CODE');
+        IBlockSection::constructDefault('Название раздела', $iblockId)
+            ->setCode('SECTION_CODE')
+            ->setActive('Y')
+            ->setSort(100)
+            ->add();
+    }
+
+    public function down(): void
+    {
+        // TODO: удалить раздел по коду
+    }
+}

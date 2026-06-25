@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+        $this->addUF([
+            'ENTITY_ID'       => 'USER',
+            'FIELD_NAME'      => 'UF_FIELD_NAME',
+            'USER_TYPE_ID'    => 'string',
+            'SORT'            => 100,
+            'MULTIPLE'        => 'N',
+            'MANDATORY'       => 'N',
+            'EDIT_FORM_LABEL' => ['ru' => 'Название поля', 'en' => 'Field name'],
+        ]);
+    }
+
+    public function down(): void
+    {
+        $id = $this->getUFIdByCode('USER', 'UF_FIELD_NAME');
+        $uField = new \CUserTypeEntity();
+        $uField->Delete($id);
+    }
+}

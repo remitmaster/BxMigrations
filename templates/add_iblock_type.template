@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+use YunaWeb\BxMigrations\Constructors\IBlockType;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+        IBlockType::constructDefault('type_id', 'Название типа')
+            ->add();
+    }
+
+    public function down(): void
+    {
+        IBlockType::delete('type_id');
+    }
+}

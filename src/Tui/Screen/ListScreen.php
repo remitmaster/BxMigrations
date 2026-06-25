@@ -12,7 +12,7 @@ use PhpTui\Tui\Text\Line;
 use PhpTui\Tui\Text\Span;
 
 /**
- * @phpstan-type Item array{label: string, value: mixed}
+ * @phpstan-type Item array{label: string, value: string}
  */
 final class ListScreen implements ScreenInterface
 {
@@ -77,7 +77,7 @@ final class ListScreen implements ScreenInterface
             return null;
         }
 
-        return $this->items[$this->selectedIndex]['value'] ?? null;
+        return $this->items[$this->selectedIndex]['value'];
     }
 
     public function getTitle(): string

@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+    }
+
+    public function down(): void
+    {
+    }
+}

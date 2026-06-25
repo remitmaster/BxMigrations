@@ -52,7 +52,7 @@ final class HighloadBlock
             );
         }
 
-        $id = $result->getId();
+        $id = (int) $result->getId();
 
         if (!empty($this->langs)) {
             $this->saveLangs($id);
@@ -94,9 +94,15 @@ final class HighloadBlock
     private function saveLangs(int $hlId): void
     {
         foreach ($this->langs as $lang => $fields) {
-            \Bitrix\Highloadblock\HighloadBlockLangTable::add(
+            $result = \Bitrix\Highloadblock\HighloadBlockLangTable::add(
                 array_merge(['ID' => $hlId, 'LID' => $lang], $fields)
             );
+            if (!$result->isSuccess()) {
+                throw new MigrationException(
+                    "Не удалось сохранить язык '{$lang}' для HL-блока #{$hlId}: "
+                    . implode(', ', $result->getErrorMessages())
+                );
+            }
         }
     }
 }

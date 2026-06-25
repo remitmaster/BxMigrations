@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use YunaWeb\BxMigrations\BaseMigrations\BitrixMigration;
+
+class {{className}} extends BitrixMigration
+{
+    public function up(): void
+    {
+        $iblockId = $this->getIblockIdByCode('IBLOCK_CODE');
+        $this->addIblockElementProperty([
+            'IBLOCK_ID'     => $iblockId,
+            'NAME'          => 'Название свойства',
+            'CODE'          => 'PROPERTY_CODE',
+            'PROPERTY_TYPE' => 'S',
+            'SORT'          => 500,
+            'ACTIVE'        => 'Y',
+            'MULTIPLE'      => 'N',
+        ]);
+    }
+
+    public function down(): void
+    {
+        $iblockId = $this->getIblockIdByCode('IBLOCK_CODE');
+        $this->deleteIblockElementPropertyByCode($iblockId, 'PROPERTY_CODE');
+    }
+}

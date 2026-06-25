@@ -14,6 +14,19 @@ class Helpers
         return str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $value)));
     }
 
+    /**
+     * Validates that a migration name or slug contains only safe characters.
+     * Prevents path traversal when the name is used in file paths.
+     */
+    public static function assertMigrationName(string $name): void
+    {
+        if (!preg_match('/^[a-z0-9_]+$/i', $name)) {
+            throw new MigrationException(
+                "Недопустимое имя миграции '{$name}'. Разрешены только: a-z, 0-9, _"
+            );
+        }
+    }
+
     /** @return string[] */
     public static function rGlob(string $dir, string $pattern = '*.php'): array
     {

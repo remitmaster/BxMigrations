@@ -1,19 +1,14 @@
 # bx-migrations
 
-Пакет миграций структуры БД для Битрикс-проектов. Современная переработка [`arrilot/bitrix-migrations`](https://github.com/arrilot/bitrix-migrations) под PHP 8.3+, Bitrix D7 API и интерактивный TUI-визард.
+Пакет миграций структуры БД для Битрикс-проектов на базе [arrilot/bitrix-migrations](https://github.com/arrilot/bitrix-migrations).
 
----
+**Что есть:**
 
-## Отличия от оригинала
-
-| | arrilot/bitrix-migrations | yunaweb/bx-migrations |
-|---|---|---|
-| Bitrix API | `global $DB` | `Application::getConnection()` |
-| PHP | 5.x / 7.x | **8.3+** |
-| Создание миграций | Текстовые шаблоны | **TUI-визард** (интерактивный) |
-| Конструкторы | IBlock, HighloadBlock, UserField | + **IBlockSection**, **IBlockElement** |
-| Autocreate | Есть (события из админки) | Удалён |
-| Типизация | Отсутствует | Строгая (`declare(strict_types=1)`) |
+- Управление миграциями через CLI (migrate, rollback, status, archive)
+- Интерактивный TUI-визард для создания миграций без ручного кода
+- Конструкторы для всех основных сущностей: IBlock, IBlockType, IBlockSection, IBlockElement, IBlockProperty, HighloadBlock, UserField
+- Работа через Bitrix D7 API (`Application::getConnection()`, ORM)
+- PHP 8.3+, строгая типизация, исключения вместо возвратов `false`
 
 ---
 

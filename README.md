@@ -282,7 +282,7 @@ make check
 ## Требования
 
 - PHP 8.3+
-- Bitrix CMS с D7 API
+- Bitrix CMS 18.0+ (D7 API)
 - `symfony/console` ^6.4 || ^7.0
 - `php-tui/php-tui` ^0.2
 

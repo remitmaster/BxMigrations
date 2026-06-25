@@ -1,0 +1,13 @@
+parameters:
+    level: 5
+    paths:
+        - src
+    excludePaths:
+        - vendor
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Bitrix runtime classes not available at static analysis time
+        - identifier: class.notFound
+          message: '#(Bitrix|CIBlock|CUserType|HighloadBlockTable)#'
+        - identifier: method.notFound
+          message: '#(Bitrix|CIBlock|CUserType|HighloadBlockTable)#'

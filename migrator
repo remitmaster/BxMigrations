@@ -1,0 +1,86 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Bitrix bootstrap — DOCUMENT_ROOT можно передать через env
+$_SERVER['DOCUMENT_ROOT'] = getenv('DOCUMENT_ROOT') ?: dirname(realpath(__FILE__), 5);
+
+if (!defined('NO_KEEP_STATISTIC')) {
+    define('NO_KEEP_STATISTIC', true);
+}
+if (!defined('NO_AGENT_STATISTIC')) {
+    define('NO_AGENT_STATISTIC', true);
+}
+if (!defined('NO_AGENT_CHECK')) {
+    define('NO_AGENT_CHECK', true);
+}
+if (!defined('DisableEventsCheck')) {
+    define('DisableEventsCheck', true);
+}
+
+$prolog = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+if (!file_exists($prolog)) {
+    fwrite(STDERR, "Ошибка: Bitrix не найден в {$_SERVER['DOCUMENT_ROOT']}\n");
+    fwrite(STDERR, "Установите переменную окружения DOCUMENT_ROOT или скопируйте migrator в корень проекта.\n");
+    exit(1);
+}
+
+require $prolog;
+require __DIR__ . '/vendor/autoload.php';
+
+use Symfony\Component\Console\Application;
+use YunaWeb\BxMigrations\Migrator;
+use YunaWeb\BxMigrations\TemplatesCollection;
+use YunaWeb\BxMigrations\Storages\BitrixDatabaseStorage;
+use YunaWeb\BxMigrations\Storages\FileStorage;
+use YunaWeb\BxMigrations\Commands\InstallCommand;
+use YunaWeb\BxMigrations\Commands\MakeCommand;
+use YunaWeb\BxMigrations\Commands\MigrateCommand;
+use YunaWeb\BxMigrations\Commands\RollbackCommand;
+use YunaWeb\BxMigrations\Commands\StatusCommand;
+use YunaWeb\BxMigrations\Commands\ArchiveCommand;
+use YunaWeb\BxMigrations\Commands\TemplatesCommand;
+use YunaWeb\BxMigrations\Commands\MakePropertyCommand;
+use YunaWeb\BxMigrations\Commands\MakeIBlockCommand;
+use YunaWeb\BxMigrations\Commands\MakeUFCommand;
+use YunaWeb\BxMigrations\Commands\MakeHLBlockCommand;
+
+$config = [
+    'dir'             => __DIR__ . '/migrations',
+    'dir_archive'     => 'archive',
+    'table'           => 'migrations',
+    'use_transaction' => false,
+    'status_count'    => 20,
+    'default_fields'  => [],
+];
+
+$configFile = __DIR__ . '/migrator.config.php';
+if (file_exists($configFile)) {
+    $config = array_merge($config, require $configFile);
+}
+
+$templates = new TemplatesCollection(__DIR__ . '/templates');
+$templates->registerBasicTemplates();
+
+$migrator = new Migrator(
+    config: $config,
+    dbStorage: new BitrixDatabaseStorage($config['table']),
+    fileStorage: new FileStorage(),
+    templates: $templates,
+);
+
+$app = new Application('yunaweb/bx-migrations', '1.0.0');
+$app->add(new InstallCommand($migrator));
+$app->add(new MakeCommand($migrator));
+$app->add(new MigrateCommand($migrator));
+$app->add(new RollbackCommand($migrator));
+$app->add(new StatusCommand($migrator));
+$app->add(new ArchiveCommand($migrator));
+$app->add(new TemplatesCommand($migrator));
+$app->add(new MakePropertyCommand($migrator));
+$app->add(new MakeIBlockCommand($migrator));
+$app->add(new MakeUFCommand($migrator));
+$app->add(new MakeHLBlockCommand($migrator));
+
+$app->run();
